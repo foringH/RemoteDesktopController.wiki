@@ -46,6 +46,11 @@ private void Window_Loaded(object sender, RoutedEventArgs e)
 2. In the toolbox add the Microsoft Terminal Service.
 3. Add the AxRDPViewer element in the form. 
 4. Add a textbox to input the Connection String.
+````
+private TextBox textConnectionString;
+private AxRDPCOMAPILib.AxRDPViewer axRDPViewer;
+private Button button1;
+````
 5. Add a button to the form. In the button's event add the following to connect to the RDP Server.
 ````
 private void button1_Click_1(object sender, EventArgs e)
