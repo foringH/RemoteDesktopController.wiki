@@ -17,8 +17,13 @@
 ````
 ### Adding the Windows Form in XML:
 
-1. Go to the Event of XML design file. 
-2. Double click the Window_Loaded box. In the function add the following lines.
+1. Go to the Event of XML design file.
+2. Add the following lines:
+````
+using System.Windows.Forms;
+using System.Windows.Forms.Integration; 
+````
+3. Double click the Window_Loaded box from the event of the main XML design file. In the function add the following lines:
 ````
 private void Window_Loaded(object sender, RoutedEventArgs e)
 {
