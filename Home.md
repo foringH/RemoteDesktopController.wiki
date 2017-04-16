@@ -50,14 +50,14 @@ private void button1_Click_1(object sender, EventArgs e)
 ````
 ````
 public void takeControl()
-        {
-            try
-            {
-                Connect(textConnectionString.Text, this.axRDPViewer, "", "");
-            }
-            catch (Exception)
-            {
-                MessageBox.Show("Unable to connect to the Server");
-            }
-        }
+{
+     try
+     {
+          Connect(textConnectionString.Text, this.axRDPViewer, "", "");
+     }
+     catch (Exception)
+     {
+         MessageBox.Show("Unable to connect to the Server");
+     }
+}
 ````
