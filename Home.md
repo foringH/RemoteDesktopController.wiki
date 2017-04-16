@@ -28,9 +28,36 @@ private void Window_Loaded(object sender, RoutedEventArgs e)
 
         Form1 form = new Form1();
         form.TopLevel = false;
-
-        // Assign the MaskedTextBox control as the host control's child.
         host.Child = form;
+
+        // Add the interop host control to the Grid
+        // control's collection of child controls.
         this.grid1.Children.Add(host);
+}
+````
+
+### Making the Windows Form
+1. Add reference to the AxMSTSCLib(Microsoft Terminal Service) & AxRDPCOMAPILib from the COM tab.
+2. In the toolbox add the Microsoft Terminal Service.
+3. Add the AxRDPViewer element in the form. 
+4. Add a textbox to input the Connection String.
+5. Add a button to the form. In the button's event add the following to connect to the RDP Server.
+````
+private void button1_Click_1(object sender, EventArgs e)
+{
+    takeControl();
+}
+````
+````
+public void takeControl()
+        {
+            try
+            {
+                Connect(textConnectionString.Text, this.axRDPViewer, "", "");
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Unable to connect to the Server");
+            }
         }
 ````
