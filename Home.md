@@ -72,7 +72,7 @@ public void takeControl()
 }
 ````
 ````
-public static void Connect(string invitation, AxRDPViewer display, string userName, string password)
+private static void connect(string invitation, AxRDPViewer display, string userName, string password)
 {
      display.Connect(invitation, userName, password);
 }
