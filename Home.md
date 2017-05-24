@@ -51,15 +51,15 @@ private TextBox textConnectionString;
 private AxRDPCOMAPILib.AxRDPViewer axRDPViewer;
 private Button button1;
 ````
-5. Add a button to the form. In the button's event add the following to connect to the RDP Server.
+5. Add a button to the form. In the button's event add the following to connect to the RDP Server. You can connect in two ways. If the server is password protected then you need to call takeControlProtected with username & password (the password has to match with the server's password). If the server is open for all,then you just need to call the takeControlUnprotected.
 ````
 private void button1_Click_1(object sender, EventArgs e)
 {
-    takeControl();
+    takeControlUnprotected();
 }
 ````
 ````
-public void takeControl()
+public void takeControlUnprotected()
 {
      try
      {
@@ -71,6 +71,20 @@ public void takeControl()
      }
 }
 ````
+````
+public void takeControlProtected(String userName,String password)
+{
+     try
+     {
+          Connect(textConnectionString.Text, this.axRDPViewer, userName, password); //you can type any username
+     }
+     catch (Exception)
+     {
+          MessageBox.Show("Unable to connect to the Server");
+     }
+}
+````
+
 ````
 private static void connect(string invitation, AxRDPViewer display, string userName, string password)
 {
