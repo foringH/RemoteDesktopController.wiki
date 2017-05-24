@@ -84,13 +84,6 @@ public void takeControlProtected(String userName,String password)
      }
 }
 ````
-
-````
-private static void connect(string invitation, AxRDPViewer display, string userName, string password)
-{
-     display.Connect(invitation, userName, password);
-}
-````
 6. To end the connection call the function disconnect.
 ````
 public static void disconnect(AxRDPViewer display)
