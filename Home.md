@@ -58,19 +58,15 @@ private void button1_Click_1(object sender, EventArgs e)
     takeUnprotectedControl();
 }
 ````
+6. To end the connection call the function disconnect.
 ````
-public void takeUnprotectedControl()
+public static void disconnect(AxRDPViewer display)
 {
-     try
-     {
-          Connect(textConnectionString.Text, this.axRDPViewer, "", "");
-     }
-     catch (Exception)
-     {
-         MessageBox.Show("Unable to connect to the Server");
-     }
+     display.Disconnect();
 }
 ````
+### Authentication & Password Protected Connection
+The servers which have shared password protected invitation string,you need to provide the password to connect with those. Call the takeProtectedControl with username & password to connect with that pc. You can type any username string you want. But you must know the server's password beforehand.
 ````
 public void takeProtectedControl(String userName,String password)
 {
@@ -84,10 +80,18 @@ public void takeProtectedControl(String userName,String password)
      }
 }
 ````
-6. To end the connection call the function disconnect.
+For open connections that need no password,you can just call the function takeUnprotectedControl.
 ````
-public static void disconnect(AxRDPViewer display)
+public void takeUnprotectedControl()
 {
-     display.Disconnect();
+     try
+     {
+          Connect(textConnectionString.Text, this.axRDPViewer, "", "");
+     }
+     catch (Exception)
+     {
+         MessageBox.Show("Unable to connect to the Server");
+     }
 }
 ````
+
